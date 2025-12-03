@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div>
+    <div>
+        <h1>Дизайн-студия Design.pro</h1>
+        <p>Профессиональное оформление интерьеров жилых помещений</p>
+    
+        <div>
+            <div>
+                <h5>Статистика</h5>
+                <p>
+                    Заявок в работе: <span>{{ in_progress_count }}</span>
+                </p>
+            </div>
+        </div>
+    
+        <h2>Последние выполненные работы</h2>
+        
+        {% if completed_requests %}
+            <div>
+                {% for request in completed_requests %}
+                    <div>
+                        <div>
+                            {% if request.image %}
+                                <img src="{{ request.image.url }}" alt="{{ request.title }}" style="height: 200px; object-fit: cover;">
+                            {% endif %}
+                            <div>
+                                <h5>{{ request.title }}</h5>
+                                <p>
+                                    <small>{{ request.created_at|date:"d.m.Y H:i" }}</small><br>
+                                    Категория: {{ request.category.name }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div>
+                Пока нет выполненных работ
+            </div>
+        {% endif %}
+    </div>
+    
+    <div>
+        <div>
+            <div>
+                <h5>Для гостей</h5>
+                <p>Зарегистрируйтесь, чтобы:</p>
+                <ul>
+                    <li>Создавать заявки на дизайн</li>
+                    <li>Загружать планы помещений</li>
+                    <li>Получать варианты оформления</li>
+                    <li>Отслеживать статус заявок</li>
+                </ul>
+                {% if not user.is_authenticated %}
+                    <div>
+                        <a href="{% url 'register' %}">Зарегистрироваться</a>
+                        <a href="{% url 'login' %}">Войти</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
