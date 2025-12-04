@@ -6,16 +6,20 @@
   <component name="ChangeListManager">
     <list default="true" id="a7cb442e-9c4c-41d3-a661-2db9b6951e67" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/create_initial_data.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/djangoProject/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/djangoProject/urls.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/requests/apps.py" beforeDir="false" afterPath="$PROJECT_DIR$/requests/apps.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/requests/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/requests/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requests/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/requests/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requests/forms.py" beforeDir="false" afterPath="$PROJECT_DIR$/requests/forms.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/requests/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/requests/urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/requests/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/requests/views.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/templates/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/base.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/main/home.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/main/home.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/users/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/users/login.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/users/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/users/register.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/requests/create_requests.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/requests/create_request.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/requests/delete_request.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/requests/delete_request.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/requests/request_detail.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/requests/request_detail.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/style/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/templates/style/base.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/users/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/users/profile.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/users/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/users/models.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/users/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/users/views.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -107,7 +111,7 @@
       <updated>1764774827927</updated>
       <workItem from="1764774829309" duration="2043000" />
       <workItem from="1764780371638" duration="4937000" />
-      <workItem from="1764846634242" duration="5137000" />
+      <workItem from="1764846634242" duration="15712000" />
     </task>
     <servers />
   </component>

@@ -26,6 +26,17 @@ class CustomUser(AbstractUser):
         ],
         verbose_name='ФИО'
     )
+    is_admin = models.BooleanField(default=False, verbose_name='Администратор')
+
+    class Meta:
+        verbose_name = 'Пользователь'
+        verbose_name_plural = 'Пользователи'
+
+    def __str__(self):
+        return self.full_name
+
+    def has_admin_permission(self):
+        return self.is_admin or self.is_superuser
 
     email = models.EmailField(unique=True, verbose_name='Email')
     is_admin = models.BooleanField(default=False, verbose_name='Администратор')

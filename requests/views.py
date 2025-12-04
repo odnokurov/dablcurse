@@ -1,10 +1,10 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-from django.http import JsonResponse, HttpResponseForbidden
 from .models import DesignRequest, Category
 from .forms import DesignRequestForm, DeleteRequestForm
 
+@login_required
 def is_owner_or_admin(user, request_pk):
     if user.is_admin or user.is_superuser:
         return True
@@ -37,20 +37,19 @@ def create_request_view(request):
     }
     return render(request, 'requests/create_request.html', context)
 
-
+@login_required
 def request_detail_view(request, pk):
-    if not is_owner_or_admin(request.user, pk):
-        messages.error(request, 'У вас нет доступа к этой заявке')
+    try:
+        design_request = DesignRequest.objects.get(pk=pk)
+    except DesignRequest.DoesNotExist:
+        messages.error(request, 'Заявка не найдена')
         return redirect('profile')
 
-    design_request = get_object_or_404(DesignRequest, pk=pk)
+    return render(request, 'requests/request_detail.html', {
+        'request': design_request
+    })
 
-    context = {
-        'request': design_request,
-    }
-    return render(request, 'requests/request_detail.html', context)
-
-
+@login_required
 def delete_request_view(request, pk):
     design_request = get_object_or_404(DesignRequest, pk=pk)
 

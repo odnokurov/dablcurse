@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Design.pro - Админ-панель{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <link href="admin_base.css">
+</head>
+<body>
+    <div class="admin-sidebar">
+        <div class="sidebar-header">
+            <h4><i class="bi bi-speedometer2"></i> Design.pro</h4>
+            <small class="text-muted">Админ-панель</small>
+        </div>
+        
+        <nav class="sidebar-nav mt-4">
+            <ul class="nav flex-column">
+                <li class="nav-item">
+
+            <a href="{% url 'requests:admin_dashboard' %}" 
+                class="nav-link {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
+                <i class="bi bi-speedometer2"></i> Дашборд
+            </a>
+
+            <a href="{% url 'requests:admin_requests_list' %}" 
+               class="nav-link {% if 'admin_requests' in request.resolver_match.url_name %}active{% endif %}">
+                <i class="bi bi-list-ul"></i> Все заявки
+            </a>
+            
+            <a href="{% url 'requests:manage_categories' %}" 
+               class="nav-link {% if 'categories' in request.resolver_match.url_name %}active{% endif %}">
+                <i class="bi bi-tags"></i> Категории
+            </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'home' %}" target="_blank">
+                        <i class="bi bi-house"></i> На сайт
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'admin:index' %}">
+                        <i class="bi bi-gear"></i> Django Админка
+                    </a>
+                </li>
+                <li class="nav-item mt-5">
+                    <a class="nav-link text-danger" href="{% url 'logout' %}">
+                        <i class="bi bi-box-arrow-right"></i> Выход
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        
+        <div class="sidebar-footer mt-5 p-3">
+            <small class="text-muted">
+                <i class="bi bi-person-circle"></i> {{ user.full_name }}
+            </small>
+        </div>
+    </div>
+    
+    <div class="admin-content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>{% block page_title %}Админ-панель{% endblock %}</h2>
+            <div class="text-muted">
+                <i class="bi bi-calendar"></i> {% now "d.m.Y H:i" %}
+            </div>
+        </div>
+    
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    
+        {% block content %}{% endblock %}
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        setTimeout(function() {
+            var alerts = document.querySelectorAll('.alert');
+            alerts.forEach(function(alert) {
+                var bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            });
+        }, 5000);
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

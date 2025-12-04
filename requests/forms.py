@@ -52,3 +52,74 @@ class DeleteRequestForm(forms.Form):
         label='Да, я подтверждаю удаление',
         widget=forms.CheckboxInput(attrs={'class': 'form-check-input'})
     )
+
+
+class ChangeStatusForm(forms.ModelForm):
+
+    class Meta:
+        model = DesignRequest
+        fields = ['status', 'admin_comment', 'design_image']
+        widgets = {
+            'status': forms.Select(attrs={
+                'class': 'form-select',
+                'id': 'status-select'
+            }),
+            'admin_comment': forms.Textarea(attrs={
+                'class': 'form-control',
+                'rows': 3,
+                'placeholder': 'Введите комментарий для пользователя...'
+            }),
+            'design_image': forms.FileInput(attrs={
+                'class': 'form-control',
+                'id': 'design-image-input'
+            }),
+        }
+        labels = {
+            'status': 'Новый статус',
+            'admin_comment': 'Комментарий',
+            'design_image': 'Готовый дизайн (только для статуса "Выполнено")',
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['status'].choices = [
+            ('in_progress', 'Принято в работу'),
+            ('completed', 'Выполнено'),
+        ]
+
+    def clean(self):
+        cleaned_data = super().clean()
+        status = cleaned_data.get('status')
+        admin_comment = cleaned_data.get('admin_comment')
+        design_image = cleaned_data.get('design_image')
+
+        if status == 'in_progress' and not admin_comment:
+            self.add_error('admin_comment',
+                           'Для статуса "Принято в работу" обязателен комментарий')
+
+        if status == 'completed' and not design_image:
+            self.add_error('design_image',
+                           'Для статуса "Выполнено" обязательно загрузить готовый дизайн')
+
+        if self.instance and self.instance.status in ['in_progress', 'completed']:
+            raise ValidationError(
+                f'Нельзя изменить статус заявки, которая уже "{self.instance.get_status_display()}"'
+            )
+
+        return cleaned_data
+
+
+class CategoryForm(forms.ModelForm):
+
+    class Meta:
+        model = Category
+        fields = ['name']
+        widgets = {
+            'name': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Введите название категории...'
+            }),
+        }
+        labels = {
+            'name': 'Название категории',
+        }

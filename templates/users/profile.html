@@ -21,7 +21,7 @@
                     </div>
                     
                     <div class="list-group list-group-flush">
-                        <a href="{% url 'create_request' %}" 
+                        <a href="{% url 'requests:create_request' %}" class="list-group-item list-group-item-action"> 
                            class="list-group-item list-group-item-action">
                             <i class="bi bi-plus-circle"></i> Создать заявку
                         </a>
@@ -67,7 +67,7 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <h4 class="mb-0">Мои заявки</h4>
-                        <a href="{% url 'create_request' %}" class="btn btn-primary">
+                        <a href="{% url 'requests:create_request' %}" class="btn btn-primary">
                             <i class="bi bi-plus-circle"></i> Новая заявка
                         </a>
                     </div>
@@ -119,12 +119,12 @@
                                             {{ req.category.name }}
                                         </span>
                                         <div>
-                                            <a href="{% url 'request_detail' req.pk %}" 
+                                            <a href="{% url 'requests:request_detail' req.pk %}"
                                                class="btn btn-sm btn-outline-primary">
                                                 <i class="bi bi-eye"></i>
                                             </a>
                                             {% if req.can_be_deleted %}
-                                                <a href="{% url 'delete_request' req.pk %}" 
+                                                <a href="{% url 'requests:delete_request' req.pk %}" 
                                                    class="btn btn-sm btn-outline-danger">
                                                     <i class="bi bi-trash"></i>
                                                 </a>
@@ -143,7 +143,7 @@
                     </div>
                     <h5>Заявок пока нет</h5>
                     <p class="text-muted">Создайте свою первую заявку на дизайн интерьера</p>
-                    <a href="{% url 'create_request' %}" class="btn btn-primary">
+                    <a href="{% url 'requests:create_request' %}" class="btn btn-primary">
                         <i class="bi bi-plus-circle"></i> Создать заявку
                     </a>
                 </div>

@@ -4,7 +4,6 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from .forms import RegistrationForm, LoginForm
 from requests.models import DesignRequest
-from requests.forms import DesignRequestForm, DeleteRequestForm
 
 
 def register_view(request):
@@ -34,7 +33,7 @@ def login_view(request):
                 messages.success(request, 'Вход выполнен успешно!')
 
                 if user.is_admin or user.is_superuser:
-                    return redirect('admin:index')
+                    return redirect('requests:admin_dashboard')
                 return redirect('profile')
             else:
                 messages.error(request, 'Неверный логин или пароль')

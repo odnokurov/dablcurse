@@ -120,7 +120,7 @@
                             
                             <div>
                                 {% if request.can_be_deleted %}
-                                    <a href="{% url 'delete_request' request.pk %}" 
+                                    <a href="{% url 'requests:delete_request' request.pk %}"
                                        class="btn btn-outline-danger">
                                         <i class="bi bi-trash"></i> Удалить заявку
                                     </a>
