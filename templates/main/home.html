@@ -1,34 +1,34 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div>
-    <div>
-        <h1>Дизайн-студия Design.pro</h1>
-        <p>Профессиональное оформление интерьеров жилых помещений</p>
-    
-        <div>
-            <div>
-                <h5>Статистика</h5>
-                <p>
-                    Заявок в работе: <span>{{ in_progress_count }}</span>
+<div class="row">
+    <div class="col-lg-8">
+        <h1 class="mb-4">Дизайн-студия Design.pro</h1>
+        <p class="lead">Профессиональное оформление интерьеров жилых помещений</p>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Статистика</h5>
+                <p class="card-text">
+                    Заявок в работе: <span class="badge bg-primary">{{ in_progress_count }}</span>
                 </p>
             </div>
         </div>
     
-        <h2>Последние выполненные работы</h2>
+        <h2 class="mb-4">Последние выполненные работы</h2>
         
         {% if completed_requests %}
-            <div>
+            <div class="row">
                 {% for request in completed_requests %}
-                    <div>
-                        <div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100">
                             {% if request.image %}
-                                <img src="{{ request.image.url }}" alt="{{ request.title }}" style="height: 200px; object-fit: cover;">
+                                <img src="{{ request.image.url }}" class="card-img-top" alt="{{ request.title }}" style="height: 200px; object-fit: cover;">
                             {% endif %}
-                            <div>
-                                <h5>{{ request.title }}</h5>
-                                <p>
-                                    <small>{{ request.created_at|date:"d.m.Y H:i" }}</small><br>
+                            <div class="card-body">
+                                <h5 class="card-title">{{ request.title }}</h5>
+                                <p class="card-text">
+                                    <small class="text-muted">{{ request.created_at|date:"d.m.Y H:i" }}</small><br>
                                     Категория: {{ request.category.name }}
                                 </p>
                             </div>
@@ -37,17 +37,17 @@
                 {% endfor %}
             </div>
         {% else %}
-            <div>
+            <div class="alert alert-info">
                 Пока нет выполненных работ
             </div>
         {% endif %}
     </div>
     
-    <div>
-        <div>
-            <div>
-                <h5>Для гостей</h5>
-                <p>Зарегистрируйтесь, чтобы:</p>
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Для гостей</h5>
+                <p class="card-text">Зарегистрируйтесь, чтобы:</p>
                 <ul>
                     <li>Создавать заявки на дизайн</li>
                     <li>Загружать планы помещений</li>
@@ -55,9 +55,9 @@
                     <li>Отслеживать статус заявок</li>
                 </ul>
                 {% if not user.is_authenticated %}
-                    <div>
-                        <a href="{% url 'register' %}">Зарегистрироваться</a>
-                        <a href="{% url 'login' %}">Войти</a>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'register' %}" class="btn btn-primary">Зарегистрироваться</a>
+                        <a href="{% url 'login' %}" class="btn btn-outline-primary">Войти</a>
                     </div>
                 {% endif %}
             </div>

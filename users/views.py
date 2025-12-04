@@ -3,6 +3,8 @@ from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from .forms import RegistrationForm, LoginForm
+from requests.models import DesignRequest
+from requests.forms import DesignRequestForm, DeleteRequestForm
 
 
 def register_view(request):
@@ -44,10 +46,40 @@ def login_view(request):
 
 def logout_view(request):
     logout(request)
-    messages.success(request, 'Вы вышли из системы')
+    messages.success(request, 'Вы успешно вышли из системы')
     return redirect('home')
 
 
 @login_required
 def profile_view(request):
-    return render(request, 'users/profile.html')
+    user_requests = DesignRequest.objects.filter(
+        user=request.user
+    ).select_related('category').order_by('-created_at')
+
+    status_filter = request.GET.get('status', 'all')
+    if status_filter != 'all':
+        user_requests = user_requests.filter(status=status_filter)
+
+    stats = {
+        'total': DesignRequest.objects.filter(user=request.user).count(),
+        'new': DesignRequest.objects.filter(user=request.user, status='new').count(),
+        'in_progress': DesignRequest.objects.filter(
+            user=request.user, status='in_progress'
+        ).count(),
+        'completed': DesignRequest.objects.filter(
+            user=request.user, status='completed'
+        ).count(),
+    }
+
+    context = {
+        'user_requests': user_requests,
+        'stats': stats,
+        'status_filter': status_filter,
+        'status_choices': [
+            ('all', 'Все заявки'),
+            ('new', 'Новые'),
+            ('in_progress', 'В работе'),
+            ('completed', 'Выполненные'),
+        ]
+    }
+    return render(request, 'users/profile.html', context)

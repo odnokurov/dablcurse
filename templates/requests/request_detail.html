@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block title %}Design.pro - {{ request.title }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'profile' %}">Мои заявки</a></li>
+                    <li class="breadcrumb-item active">{{ request.title }}</li>
+                </ol>
+            </nav>
+            
+            <div class="card shadow">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">{{ request.title }}</h4>
+                        <span class="{{ request.get_status_display_class }}">
+                            <i class="{{ request.get_status_display_icon }}"></i>
+                            {{ request.get_status_display }}
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="mb-4">
+                                <h5>Описание</h5>
+                                <p class="card-text">{{ request.description|linebreaks }}</p>
+                            </div>
+                        
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <div class="card bg-light">
+                                        <div class="card-body">
+                                            <h6 class="card-subtitle mb-2 text-muted">
+                                                <i class="bi bi-calendar"></i> Дата создания
+                                            </h6>
+                                            <p class="card-text">
+                                                {{ request.created_at|date:"d.m.Y H:i" }}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card bg-light">
+                                        <div class="card-body">
+                                            <h6 class="card-subtitle mb-2 text-muted">
+                                                <i class="bi bi-tag"></i> Категория
+                                            </h6>
+                                            <p class="card-text">
+                                                <span class="badge bg-secondary">
+                                                    {{ request.category.name }}
+                                                </span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        
+                            {% if request.admin_comment and request.status != 'new' %}
+                                <div class="alert alert-info">
+                                    <h6><i class="bi bi-chat-left-text"></i> Комментарий дизайнера:</h6>
+                                    <p class="mb-0">{{ request.admin_comment|linebreaks }}</p>
+                                </div>
+                            {% endif %}
+                        </div>
+                    
+                        <div class="col-md-4">
+                            <div class="card mb-3">
+                                <div class="card-header">
+                                    <h6 class="mb-0">Исходное изображение</h6>
+                                </div>
+                                <div class="card-body text-center">
+                                    {% if request.image %}
+                                        <img src="{{ request.image.url }}" 
+                                             class="img-fluid rounded" 
+                                             alt="Исходное помещение"
+                                             style="max-height: 250px;">
+                                        <p class="text-muted small mt-2">
+                                            Загружено: {{ request.created_at|date:"d.m.Y" }}
+                                        </p>
+                                    {% else %}
+                                        <div class="text-muted py-4">
+                                            <i class="bi bi-image" style="font-size: 3rem;"></i>
+                                            <p class="mt-2">Изображение не загружено</p>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        
+                            {% if request.design_image and request.status == 'completed' %}
+                                <div class="card border-success">
+                                    <div class="card-header bg-success text-white">
+                                        <h6 class="mb-0">Готовый дизайн</h6>
+                                    </div>
+                                    <div class="card-body text-center">
+                                        <img src="{{ request.design_image.url }}" 
+                                             class="img-fluid rounded" 
+                                             alt="Готовый дизайн"
+                                             style="max-height: 250px;">
+                                        <p class="text-success small mt-2">
+                                            <i class="bi bi-check-circle"></i>
+                                            Дизайн готов
+                                        </p>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                
+                    <div class="mt-4 pt-3 border-top">
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'profile' %}" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Назад к списку
+                            </a>
+                            
+                            <div>
+                                {% if request.can_be_deleted %}
+                                    <a href="{% url 'delete_request' request.pk %}" 
+                                       class="btn btn-outline-danger">
+                                        <i class="bi bi-trash"></i> Удалить заявку
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

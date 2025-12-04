@@ -1,4 +1,3 @@
-# requests/models.py
 from django.db import models
 from django.conf import settings
 from django.utils import timezone
@@ -19,7 +18,6 @@ class Category(models.Model):
     class Meta:
         verbose_name = 'Категория'
         verbose_name_plural = 'Категории'
-        ordering = ['name']
 
     def __str__(self):
         return self.name
@@ -46,7 +44,7 @@ class DesignRequest(models.Model):
         verbose_name='Категория'
     )
     image = models.ImageField(
-        upload_to='requests/images/',
+        upload_to='requests/images/%Y/%m/%d/',
         verbose_name='Фото помещения/план',
         validators=[
             FileExtensionValidator(['jpg', 'jpeg', 'png', 'bmp']),
@@ -63,7 +61,7 @@ class DesignRequest(models.Model):
     updated_at = models.DateTimeField(auto_now=True, verbose_name='Дата обновления')
     admin_comment = models.TextField(blank=True, verbose_name='Комментарий администратора')
     design_image = models.ImageField(
-        upload_to='requests/designs/',
+        upload_to='requests/designs/%Y/%m/%d/',
         blank=True,
         null=True,
         verbose_name='Готовый дизайн',
@@ -83,3 +81,19 @@ class DesignRequest(models.Model):
 
     def can_be_deleted(self):
         return self.status == 'new'
+
+    def get_status_display_class(self):
+        status_classes = {
+            'new': 'badge bg-secondary',
+            'in_progress': 'badge bg-warning text-dark',
+            'completed': 'badge bg-success',
+        }
+        return status_classes.get(self.status, 'badge bg-secondary')
+
+    def get_status_display_icon(self):
+        icons = {
+            'new': 'bi-plus-circle',
+            'in_progress': 'bi-hourglass-split',
+            'completed': 'bi-check-circle',
+        }
+        return icons.get(self.status, 'bi-question-circle')

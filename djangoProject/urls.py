@@ -21,7 +21,7 @@ superadmin_site.register(Group, GroupAdmin)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('superadmin/', superadmin_site.urls),
+    path('superadmin/', admin.site.urls),  # Дублирующий путь по заданию
     path('', home, name='home'),
     path('users/', include('users.urls')),
     path('requests/', include('requests.urls')),
@@ -29,4 +29,3 @@ urlpatterns = [
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

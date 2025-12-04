@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Design.pro - Удаление заявки{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">Удаление заявки</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-danger">
+                        <h5 class="alert-heading">Внимание!</h5>
+                        <p>Вы собираетесь удалить заявку:</p>
+                        <h6 class="mb-2">"{{ request.title }}"</h6>
+                        <p class="mb-0">
+                            <small>
+                                Создана: {{ request.created_at|date:"d.m.Y H:i" }}<br>
+                                Категория: {{ request.category.name }}<br>
+                                Статус: {{ request.get_status_display }}
+                            </small>
+                        </p>
+                    </div>
+                    
+                    <p class="text-muted">
+                        Это действие нельзя отменить. Все данные заявки будут удалены безвозвратно.
+                    </p>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <!-- Подтверждение -->
+                        <div class="form-check mb-4">
+                            {{ form.confirm }}
+                            <label class="form-check-label" for="{{ form.confirm.id_for_label }}">
+                                {{ form.confirm.label }}
+                            </label>
+                            {% if form.confirm.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.confirm.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{% url 'request_detail' request.pk %}" 
+                               class="btn btn-outline-secondary me-2">
+                                Отмена
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash"></i> Удалить заявку
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
